@@ -28,11 +28,7 @@ public abstract class RestAuthorizationService {
 	}
 
 	private User liferaySimpleAuthentication(String user, String password) {
-		try {
-			
-			System.out.println("SERIVICE USER: " + user);
-			System.out.println("SERIVICE PASSWORD: " + password);
-			
+		try {		
 			return AuthenticationService.getInstance().authenticate(user, password);
 		} catch (InvalidCredentialsException | NotConnectedToWebServiceException e) {
 			return null;
