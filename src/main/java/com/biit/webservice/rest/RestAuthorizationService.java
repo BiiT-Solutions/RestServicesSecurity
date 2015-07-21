@@ -4,10 +4,9 @@ import java.util.StringTokenizer;
 
 import org.glassfish.jersey.internal.util.Base64;
 
-import com.biit.liferay.access.exceptions.NotConnectedToWebServiceException;
 import com.biit.liferay.security.AuthenticationService;
-import com.biit.liferay.security.exceptions.InvalidCredentialsException;
-import com.liferay.portal.model.User;
+import com.biit.usermanager.entity.IUser;
+import com.biit.usermanager.security.exceptions.UserManagementException;
 
 public abstract class RestAuthorizationService {
 
@@ -20,20 +19,20 @@ public abstract class RestAuthorizationService {
 		final StringTokenizer tokenizer = new StringTokenizer(usernameAndPassword, ":");
 		final String username = tokenizer.nextToken();
 		final String password = tokenizer.nextToken();
-		User user = liferaySimpleAuthentication(username, password);
+		IUser<Long> user = liferaySimpleAuthentication(username, password);
 		if (user != null) {
 			return checkSpecificAuthorization(user);
 		}
 		return false;
 	}
 
-	private User liferaySimpleAuthentication(String user, String password) {
-		try {		
+	private IUser<Long> liferaySimpleAuthentication(String user, String password) {
+		try {
 			return AuthenticationService.getInstance().authenticate(user, password);
-		} catch (InvalidCredentialsException | NotConnectedToWebServiceException e) {
+		} catch (UserManagementException e) {
 			return null;
 		}
 	}
 
-	public abstract Boolean checkSpecificAuthorization(User user);
+	public abstract Boolean checkSpecificAuthorization(IUser<Long> user);
 }
