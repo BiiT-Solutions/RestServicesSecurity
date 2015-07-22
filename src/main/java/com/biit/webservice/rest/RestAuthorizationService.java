@@ -4,8 +4,10 @@ import java.util.StringTokenizer;
 
 import org.glassfish.jersey.internal.util.Base64;
 
-import com.biit.liferay.security.AuthenticationService;
 import com.biit.usermanager.entity.IUser;
+import com.biit.usermanager.security.IAuthenticationService;
+import com.biit.usermanager.security.exceptions.AuthenticationRequired;
+import com.biit.usermanager.security.exceptions.InvalidCredentialsException;
 import com.biit.usermanager.security.exceptions.UserManagementException;
 
 public abstract class RestAuthorizationService {
@@ -28,11 +30,13 @@ public abstract class RestAuthorizationService {
 
 	private IUser<Long> liferaySimpleAuthentication(String user, String password) {
 		try {
-			return AuthenticationService.getInstance().authenticate(user, password);
-		} catch (UserManagementException e) {
+			return getAuthenticationService().authenticate(user, password);
+		} catch (UserManagementException | AuthenticationRequired | InvalidCredentialsException e) {
 			return null;
 		}
 	}
 
 	public abstract Boolean checkSpecificAuthorization(IUser<Long> user);
+
+	public abstract IAuthenticationService<Long, Long> getAuthenticationService();
 }
