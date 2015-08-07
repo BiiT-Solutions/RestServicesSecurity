@@ -4,6 +4,7 @@ import java.util.StringTokenizer;
 
 import org.glassfish.jersey.internal.util.Base64;
 
+import com.biit.logger.BiitCommonLogger;
 import com.biit.usermanager.entity.IUser;
 import com.biit.usermanager.security.IAuthenticationService;
 import com.biit.usermanager.security.exceptions.AuthenticationRequired;
@@ -32,6 +33,8 @@ public abstract class RestAuthorizationService {
 		try {
 			return getAuthenticationService().authenticate(user, password);
 		} catch (UserManagementException | AuthenticationRequired | InvalidCredentialsException e) {
+			BiitCommonLogger.severe(this.getClass(), "Authentication error for user '" + user + "'.");
+			BiitCommonLogger.errorMessageNotification(this.getClass(), e);
 			return null;
 		}
 	}
