@@ -26,6 +26,7 @@ public abstract class RestAuthorizationService {
 		if (user != null) {
 			return checkSpecificAuthorization(user);
 		}
+		BiitCommonLogger.severe(this.getClass(), "Authentication failed for user '" + user + "'.");
 		return false;
 	}
 
