@@ -14,19 +14,24 @@ import com.biit.usermanager.security.exceptions.UserManagementException;
 public abstract class RestAuthorizationService {
 
 	public Boolean authorizate(String authCredentials) {
-		if (null == authCredentials)
-			return false;
-		// header value format will be "Basic encodedstring" for Basic
-		final String encodedUserPassword = authCredentials.replaceFirst("Basic" + " ", "");
-		String usernameAndPassword = Base64.decodeAsString(encodedUserPassword);
-		final StringTokenizer tokenizer = new StringTokenizer(usernameAndPassword, ":");
-		final String username = tokenizer.nextToken();
-		final String password = tokenizer.nextToken();
-		IUser<Long> user = liferaySimpleAuthentication(username, password);
-		if (user != null) {
-			return checkSpecificAuthorization(user);
+		try {
+			if (null == authCredentials)
+				return false;
+			// header value format will be "Basic encodedstring" for Basic
+			final String encodedUserPassword = authCredentials.replaceFirst("Basic" + " ", "");
+			String usernameAndPassword = Base64.decodeAsString(encodedUserPassword);
+			final StringTokenizer tokenizer = new StringTokenizer(usernameAndPassword, ":");
+			final String username = tokenizer.nextToken();
+			final String password = tokenizer.nextToken();
+			IUser<Long> user = liferaySimpleAuthentication(username, password);
+			if (user != null) {
+				return checkSpecificAuthorization(user);
+			}
+			BiitCommonLogger.severe(this.getClass(), "Authentication failed for user '" + user + "'.");
+		} catch (Exception e) {
+			BiitCommonLogger.errorMessageNotification(this.getClass(), e);
 		}
-		BiitCommonLogger.severe(this.getClass(), "Authentication failed for user '" + user + "'.");
+		BiitCommonLogger.severe(this.getClass(), "Authentication failed.");
 		return false;
 	}
 
