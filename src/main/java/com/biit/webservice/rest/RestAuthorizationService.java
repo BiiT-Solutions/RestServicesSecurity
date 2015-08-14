@@ -23,7 +23,7 @@ public abstract class RestAuthorizationService {
 			final StringTokenizer tokenizer = new StringTokenizer(usernameAndPassword, ":");
 			final String username = tokenizer.nextToken();
 			final String password = tokenizer.nextToken();
-			IUser<Long> user = liferaySimpleAuthentication(username, password);
+			IUser<Long> user = simpleAuthentication(username, password);
 			if (user != null) {
 				return checkSpecificAuthorization(user);
 			}
@@ -35,7 +35,7 @@ public abstract class RestAuthorizationService {
 		return false;
 	}
 
-	private IUser<Long> liferaySimpleAuthentication(String user, String password) {
+	private IUser<Long> simpleAuthentication(String user, String password) {
 		try {
 			return getAuthenticationService().authenticate(user, password);
 		} catch (UserManagementException | AuthenticationRequired | InvalidCredentialsException e) {
