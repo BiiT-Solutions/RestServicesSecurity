@@ -11,13 +11,15 @@ import javax.servlet.ServletResponse;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
+import com.biit.logger.BiitCommonLogger;
+
 public class RestAuthenticationFilter implements Filter {
 	public static final String AUTHENTICATION_HEADER = "Authorization";
 	public static final String AUTHORIZATION_INSTANCE = "AuthorizationInstance";
 
 	@Override
-	public void doFilter(ServletRequest request, ServletResponse response, FilterChain filter) throws IOException,
-			ServletException {
+	public void doFilter(ServletRequest request, ServletResponse response, FilterChain filter)
+			throws IOException, ServletException {
 		if (request instanceof HttpServletRequest) {
 			HttpServletRequest httpServletRequest = (HttpServletRequest) request;
 			String authCredentials = httpServletRequest.getHeader(AUTHENTICATION_HEADER);
@@ -32,6 +34,7 @@ public class RestAuthenticationFilter implements Filter {
 				if (response instanceof HttpServletResponse) {
 					HttpServletResponse httpServletResponse = (HttpServletResponse) response;
 					httpServletResponse.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+					BiitCommonLogger.warning(this.getClass(), "User unauthorized!");
 				}
 			}
 		}
