@@ -15,8 +15,9 @@ public abstract class RestAuthorizationService {
 
 	public Boolean authorizate(String authCredentials) {
 		try {
-			if (null == authCredentials)
+			if (null == authCredentials) {
 				return false;
+			}
 			// header value format will be "Basic encodedstring" for Basic
 			final String encodedUserPassword = authCredentials.replaceFirst("Basic" + " ", "");
 			String usernameAndPassword = Base64.decodeAsString(encodedUserPassword);
