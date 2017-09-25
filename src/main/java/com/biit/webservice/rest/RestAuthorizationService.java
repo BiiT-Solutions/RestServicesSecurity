@@ -1,5 +1,6 @@
 package com.biit.webservice.rest;
 
+import java.util.NoSuchElementException;
 import java.util.StringTokenizer;
 
 import org.glassfish.jersey.internal.util.Base64;
@@ -21,14 +22,18 @@ public abstract class RestAuthorizationService {
 			// header value format will be "Basic encodedstring" for Basic
 			final String encodedUserPassword = authCredentials.replaceFirst("Basic" + " ", "");
 			String usernameAndPassword = Base64.decodeAsString(encodedUserPassword);
-			final StringTokenizer tokenizer = new StringTokenizer(usernameAndPassword, ":");
-			final String username = tokenizer.nextToken();
-			final String password = tokenizer.nextToken();
-			IUser<Long> user = simpleAuthentication(username, password);
-			if (user != null) {
-				return checkSpecificAuthorization(user);
+			try {
+				final StringTokenizer tokenizer = new StringTokenizer(usernameAndPassword, ":");
+				final String username = tokenizer.nextToken();
+				final String password = tokenizer.nextToken();
+				IUser<Long> user = simpleAuthentication(username, password);
+				if (user != null) {
+					return checkSpecificAuthorization(user);
+				}
+				BiitCommonLogger.severe(this.getClass(), "Authentication failed for user '" + user + "'.");
+			} catch (NoSuchElementException nse) {
+				BiitCommonLogger.severe(this.getClass(), "No user information found at '" + usernameAndPassword + "' at '" + encodedUserPassword + "'.");
 			}
-			BiitCommonLogger.severe(this.getClass(), "Authentication failed for user '" + user + "'.");
 		} catch (Exception e) {
 			BiitCommonLogger.errorMessageNotification(this.getClass(), e);
 		}
