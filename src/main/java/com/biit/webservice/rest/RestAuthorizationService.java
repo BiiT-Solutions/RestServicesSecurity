@@ -30,7 +30,7 @@ public abstract class RestAuthorizationService {
 				if (user != null) {
 					return checkSpecificAuthorization(user);
 				}
-				BiitCommonLogger.severe(this.getClass(), "Authentication failed for user '" + user + "'.");
+				BiitCommonLogger.severe(this.getClass(), "Authentication failed.");
 			} catch (NoSuchElementException nse) {
 				BiitCommonLogger.severe(this.getClass(), "No user information found at '" + usernameAndPassword + "' at '" + encodedUserPassword + "'.");
 			}
