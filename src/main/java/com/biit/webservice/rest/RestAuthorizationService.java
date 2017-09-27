@@ -37,7 +37,7 @@ public abstract class RestAuthorizationService {
 		} catch (Exception e) {
 			BiitCommonLogger.errorMessageNotification(this.getClass(), e);
 		}
-		BiitCommonLogger.severe(this.getClass(), "Authentication failed.");
+		BiitCommonLogger.severe(this.getClass(), "Authentication error.");
 		return false;
 	}
 
