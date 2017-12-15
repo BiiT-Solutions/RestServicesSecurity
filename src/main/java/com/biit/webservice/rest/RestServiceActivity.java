@@ -20,4 +20,13 @@ public enum RestServiceActivity implements IActivity {
 	public String getTag() {
 		return tag;
 	}
+	
+	public static IActivity getByName(String name) {
+		for (RestServiceActivity activity : RestServiceActivity.values()) {
+			if (activity.name().equalsIgnoreCase(name)) {
+				return activity;
+			}
+		}
+		return null;
+	}
 }
