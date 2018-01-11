@@ -3,7 +3,7 @@
 	<modelVersion>4.0.0</modelVersion>
 	<groupId>com.biit</groupId>
 	<artifactId>rest-services-security</artifactId>
-	<version>0.2.1-SNAPSHOT</version>
+	<version>0.2.1</version>
 	<name>Rest Services Authorization and Authentication</name>
 
 	<distributionManagement>
@@ -22,7 +22,7 @@
 	<scm>
 		<connection>scm:git:git.biit-solutions.com:RestServicesSecurity.git</connection>
 		<developerConnection>scm:git:git.biit-solutions.com:RestServicesSecurity.git</developerConnection>
-		<tag>rest-services-security</tag>
+		<tag>rest-services-security-0.2.1</tag>
 	</scm>
 
 	<properties>
