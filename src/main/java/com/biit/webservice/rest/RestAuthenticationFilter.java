@@ -47,7 +47,7 @@ public class RestAuthenticationFilter implements Filter {
 					String url = ((HttpServletRequest) request).getRequestURL().toString();
 					String query = ((HttpServletRequest) request).getQueryString();
 					BiitCommonLogger.severe(this.getClass(), "Authentication error when accessing to webservice '" + url
-							+ (query != null && query.length() > 0 ? "?" : "") + query + "'. ");
+							+ (query != null && query.length() > 0 ? "?" : "") + "'. ");
 
 					HttpServletResponse httpServletResponse = (HttpServletResponse) response;
 					httpServletResponse.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
