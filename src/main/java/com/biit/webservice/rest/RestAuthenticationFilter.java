@@ -24,6 +24,8 @@ public class RestAuthenticationFilter implements Filter {
 	@Override
 	public void doFilter(ServletRequest request, ServletResponse response, FilterChain filter) throws IOException, ServletException {
 		if (request instanceof HttpServletRequest) {
+			BiitCommonLogger.debug(this.getClass(), "Request from '" + request.getRemoteHost() + "/"
+					+ request.getRemoteAddr() + "/" + request.getLocalAddr() + "' received.");
 			HttpServletRequest httpServletRequest = (HttpServletRequest) request;
 			String authCredentials = httpServletRequest.getHeader(AUTHENTICATION_HEADER);
 			// Get the authorization instance from the request
