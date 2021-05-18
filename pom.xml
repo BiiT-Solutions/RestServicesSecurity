@@ -21,7 +21,7 @@
 
 	<scm>
 		<connection>scm:git:git.biit-solutions.com:BiiT/RestServicesSecurity.git</connection>
-		<connection>scm:git:git.biit-solutions.com:BiiT/RestServicesSecurity.git</developerConnection>
+		<developerConnection>scm:git:git.biit-solutions.com:BiiT/RestServicesSecurity.git</developerConnection>
 		<tag>rest-services-security</tag>
 	</scm>
 
