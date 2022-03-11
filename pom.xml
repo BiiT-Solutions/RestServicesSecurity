@@ -20,8 +20,8 @@
 	</distributionManagement>
 
 	<scm>
-		<connection>scm:git:git.biit-solutions.com:RestServicesSecurity.git</connection>
-		<developerConnection>scm:git:git.biit-solutions.com:RestServicesSecurity.git</developerConnection>
+		<connection>scm:git:git.biit-solutions.com:BiiT/RestServicesSecurity.git</connection>
+		<developerConnection>scm:git:git.biit-solutions.com:BiiT/RestServicesSecurity.git</developerConnection>
 		<tag>rest-services-security</tag>
 	</scm>
 
