@@ -3,14 +3,14 @@
 	<modelVersion>4.0.0</modelVersion>
 	<groupId>com.biit</groupId>
 	<artifactId>rest-services-security</artifactId>
-	<version>1.0.3-SNAPSHOT</version>
+	<version>1.0.4-SNAPSHOT</version>
 	<name>Rest Services Authorization and Authentication</name>
 
 	<parent>
 		<groupId>com.biit</groupId>
 		<artifactId>versions</artifactId>
 		<version>[0.1,0.2)</version>
-		<relativePath/> <!-- lookup parent from repository -->
+		<relativePath /> <!-- lookup parent from repository -->
 	</parent>
 
 	<distributionManagement>
