@@ -27,6 +27,11 @@ public abstract class RestAuthorizationService {
         final StringTokenizer tokenizer = new StringTokenizer(usernameAndPassword, ":");
         final String username = tokenizer.nextToken();
         final String password = tokenizer.nextToken();
+        return authorizate(username, password);
+    }
+
+    public Boolean authorizate(String username, String password) throws UserManagementException, AuthenticationRequired, InvalidCredentialsException,
+            UserDoesNotExistException {
         IUser<Long> user = getAuthenticationService().authenticate(username, password);
         if (user != null) {
             return checkSpecificAuthorization(user);
