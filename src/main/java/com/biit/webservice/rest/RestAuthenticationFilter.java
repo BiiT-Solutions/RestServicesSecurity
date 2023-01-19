@@ -32,7 +32,7 @@ public class RestAuthenticationFilter implements Filter {
 			RestAuthorizationService authorizationService = (RestAuthorizationService) httpServletRequest.getAttribute(AUTHORIZATION_INSTANCE);
 			boolean authenticationStatus;
 			try {
-				authenticationStatus = authorizationService.authorizate(authCredentials);
+				authenticationStatus = authorizationService.authorize(authCredentials);
 
 				if (filter != null && authenticationStatus && response != null) {
 					filter.doFilter(request, response);

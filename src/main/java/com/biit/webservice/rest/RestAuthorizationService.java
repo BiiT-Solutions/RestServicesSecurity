@@ -14,7 +14,7 @@ import com.biit.usermanager.security.exceptions.UserManagementException;
 
 public abstract class RestAuthorizationService {
 
-    public Boolean authorizate(String authCredentials) throws UserManagementException, AuthenticationRequired, InvalidCredentialsException,
+    public Boolean authorize(String authCredentials) throws UserManagementException, AuthenticationRequired, InvalidCredentialsException,
             UserDoesNotExistException {
         if (null == authCredentials) {
             return false;
@@ -27,10 +27,10 @@ public abstract class RestAuthorizationService {
         final StringTokenizer tokenizer = new StringTokenizer(usernameAndPassword, ":");
         final String username = tokenizer.nextToken();
         final String password = tokenizer.nextToken();
-        return authorizate(username, password);
+        return authorize(username, password);
     }
 
-    public Boolean authorizate(String username, String password) throws UserManagementException, AuthenticationRequired, InvalidCredentialsException,
+    public Boolean authorize(String username, String password) throws UserManagementException, AuthenticationRequired, InvalidCredentialsException,
             UserDoesNotExistException {
         IUser<Long> user = getAuthenticationService().authenticate(username, password);
         if (user != null) {
