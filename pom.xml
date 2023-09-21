@@ -27,8 +27,8 @@
 	</distributionManagement>
 
 	<scm>
-		<connection>scm:git:git.biit-solutions.com:BiiT/RestServicesSecurity.git</connection>
-		<developerConnection>scm:git:git.biit-solutions.com:BiiT/RestServicesSecurity.git</developerConnection>
+		<connection>scm:git:git.biit-solutions.com:Java/RestServicesSecurity.git</connection>
+		<developerConnection>scm:git:git.biit-solutions.com:Java/RestServicesSecurity.git</developerConnection>
 		<tag>rest-services-security</tag>
 	</scm>
 
