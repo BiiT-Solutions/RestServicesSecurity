@@ -3,7 +3,7 @@
 	<modelVersion>4.0.0</modelVersion>
 	<groupId>com.biit-solutions</groupId>
 	<artifactId>rest-services-security</artifactId>
-	<version>1.0.58-SNAPSHOT</version>
+	<version>1.0.58</version>
 	<name>Rest Services Authorization and Authentication</name>
 
 	<parent>
@@ -43,7 +43,7 @@
 		<connection>scm:git:ssh://git@github.com/BiiT-Solutions/RestServicesSecurity.git</connection>
 		<developerConnection>scm:git:ssh://git@github.com/BiiT-Solutions/RestServicesSecurity.git</developerConnection>
 		<url>https://github.com/BiiT-Solutions/RestServicesSecurity.git</url>
-		<tag>rest-services-security</tag>
+		<tag>rest-services-security-1.0.58</tag>
 	</scm>
 
 	<dependencies>
@@ -56,13 +56,11 @@
 		<dependency>
 			<groupId>javax.servlet</groupId>
 			<artifactId>javax.servlet-api</artifactId>
-			<version>${javax.servlet-api.version}</version>
 		</dependency>
 		<!-- Liferay Authentication -->
 		<dependency>
 			<groupId>com.biit-solutions.liferay</groupId>
 			<artifactId>liferay-authentication-client</artifactId>
-			<version>${liferay-authentication-client.version}</version>
 		</dependency>
 	</dependencies>
 
